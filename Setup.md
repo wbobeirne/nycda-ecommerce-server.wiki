@@ -1,0 +1,18 @@
+1. Download (Not clone, not fork) this repository
+2. Replace the `src` directory with the one from your previous project
+3. Add pack in any node modules you may have added, if any
+  * **DO NOT replace package.json with your old one**. The server requires many modules your old package.json didn't have, and will fail to start if you do this!
+4. Run `npm install` to install the packages.
+5. While that's running, sign up an imgur.com api app [here](https://api.imgur.com/oauth2/addclient).
+6. When you've done that, creat your .env file with the following information:
+```bash
+DATABASE_NAME=[PSQL DATABASE NAME]
+DATABASE_USER=[PSQL DATABASE USER]
+DATABASE_PASSWORD=[PSQL DATABASE PASSWORD]
+
+ADMIN_PASSWORD=[YOUR OWN CUSTOM PASSWORD]
+
+IMGUR_CLIENT_ID=[FROM IMGUR API APP]
+IMGUR_CLIENT_SECRET=[FROM IMGUR API APP]
+```
+7. Run `npm start`, and hopefully everything should work _exactly_ as it did before
