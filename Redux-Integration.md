@@ -81,3 +81,9 @@ export default connect(Page, mapStateToProps, {
 ```
 
 Now this component can call `this.props.sendMessage("Message", this.props.user)` and be updated as soon as the message send action is finished running.
+
+
+
+## Async Actions (API Calls)
+
+We've talked about using Redux action creators for doing things like sending messages, logging users in, fetching data etc. but there's a big problem: Action creators need to by synchronous by default. You call it, it returns an action object, that's it.
