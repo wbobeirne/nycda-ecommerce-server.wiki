@@ -10,6 +10,9 @@ There are a set of routes setup at `/admin` that are used for configuring your p
 
 ---
 
+<br/>
+<br/>
+
 # Password Login (`/admin/login`)
 
 Every page behind `/admin` is password protected. Trying to access a page without being authenticated will get you redirected here. This password is configured as your environment variable `ADMIN_PASSWORD`. Entering the password once will save access until the next time the server restarts.
