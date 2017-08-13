@@ -10,8 +10,8 @@
     * [GET `/products`](#get-products)
     * [GET `/products/:productId`](#get-products-productid)
   * [Orders](#orders)
-    * [POST `/order`](#post-order)
-    * [GET `/order/:orderId`](#get-order-orderid)
+    * [POST `/orders`](#post-orders)
+    * [GET `/orders/:orderId`](#get-orders-orderid)
 
 # Accessing the API
 
@@ -78,13 +78,15 @@ Any of the images listed below have the following shape:
 
 Gets all products, with optional sort and search parameters. Only gets a subset of the product, so you'll need to [fetch the individual product](#get-products-productid) to display all of it.
 
-**Params**
+#### Params
 
-* **`sort`** (OPTIONAL) - How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default.
-* **`search`** (OPTIONAL) - A keyword to search by. Searches names AND description.
-* **`category`** (OPTIONAL) - Only return products of a certain category.
+| param    | type   | description                                                                                                                                                                                |
+|----------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| sort     | string | OPTIONAL. How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default. |
+| search   | string | OPTIONAL. A keyword to search by. Searches names AND description.                                                                                                                          |
+| category | string | OPTIONAL. Only return products of a certain category.                                                                                                                                      |
 
-**Response**
+#### Response
 
 ```js
 {
@@ -98,7 +100,7 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
   }
 ```
 
-**Possible Errors**
+#### Possible Errors
 
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
@@ -108,7 +110,7 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 
 Fetch a particular product. Comes with all of the products information.
 
-**Response**
+#### Response
 
 ```js
 {
@@ -129,7 +131,7 @@ Fetch a particular product. Comes with all of the products information.
 }
 ```
 
-**Possible Errors**
+#### Possible Errors
 
 * `BAD_PARAM` (400) - If an invalid product ID is sent (like a product doesn't exist)
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
@@ -137,5 +139,9 @@ Fetch a particular product. Comes with all of the products information.
 ---
 
 ## Orders
+
+### POST `/orders`
+
+#### Params
 
 ---
