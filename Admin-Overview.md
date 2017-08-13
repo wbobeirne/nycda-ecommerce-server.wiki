@@ -2,11 +2,11 @@ There are a set of routes setup at `/admin` that are used for configuring your p
 
 ### Table of Contents
 
-* [Password Login](#password-login-admin-login)
+* [Password Login](#password-login-adminlogin)
 * [Product List](#product-list-admin)
-* [Add Product](#add-edit-product)
-* [Edit product](#edit-product)
-* [JSON Import](#json-import)
+* [Add Product](#add-product-adminadd)
+* [Edit product](#edit-product-admineditproductid)
+* [JSON Import](#json-import-adminimport)
 
 ---
 
@@ -25,12 +25,12 @@ The main page of the admin, lists all of your products and links to edit them, a
 Add a new product. All fields required, except for category, rating, and specs.
 
 
-# Edit Product (`/edit/:productId`)
+# Edit Product (`/admin/edit/:productId`)
 
 The same template, but different routes, for editing an existing product.
 
 
-# JSON Import
+# JSON Import (`/admin/import`)
 
 The most complex admin page, used for bulk importing products. Expects an array of objects matching the following spec:
 
