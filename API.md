@@ -1,15 +1,21 @@
 ### Table of Contents
 
+* [Accessing the API](#accessing-the-api)
 * [Responses](#responses)
   * [Success Responses](#success-responses)
   * [Error Responses](#error-responses)
+  * [Images](#images)
 * [Endpoints](#endpoints)
   * [Products](#products)
     * [GET `/products`](#get-products)
     * [GET `/products/:productId`](#get-products-productid)
-  * Orders
+  * [Orders](#orders)
     * [POST `/order`](#post-order)
     * [GET `/order/:orderId`](#get-order-orderid)
+
+## Accessing the API
+
+The API is available at `[domain]/api`, like `localhost:7000/api` or `http://myapp.heroku.com/api`. You should [create an API client](api_fetch_api) for accessing the API. The API only accepts JSON bodies for POSTing, so don't try to send form data to it. Likewise, GET requests only accept query parameters.
 
 ## Response Types
 
@@ -43,3 +49,54 @@ Any 4XX or 5XX response means something went wrong. It'll always have this shape
   }
 }
 ```
+
+### Images
+
+Any of the images listed below have the following shape:
+
+```js
+{
+  small: "http://url.to/image-small.jpg",
+  medium: "http://url.to/image-small.jpg",
+  large: "http://url.to/image-small.jpg",
+  original: "http://originalurl.com/whateverisintheform.jpg"
+}
+```
+
+* `small` - Max dimension of 160px
+* `medium` - Max dimension of 400px
+* `large` - Max dimension of 800px
+* `original` - URL to the original source image, avoid using if possible
+
+## Endpoints
+
+### Products
+
+#### GET `/products`
+
+Gets all products, with optional sort and
+
+**Params**
+
+* `sort` (OPTIONAL) - How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default.
+* `search` (OPTIONAL) - A keyword to search by. Searches names AND description.
+
+**Response**
+
+```js
+{
+  data: {
+    products: [{
+      name: "Name of Product",
+      price: "$29.98", // Includes dollar sign!
+      category: "category", // OPTIONAL
+      rating: 9, // Out of 10
+      image: {
+        small: "http://...jpg",
+        small: "http://...jpg",
+  }
+```
+
+#### GET `/products/:productId`
+
+**No Params**
