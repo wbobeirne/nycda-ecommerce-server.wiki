@@ -27,8 +27,7 @@ IMGUR_CLIENT_SECRET=[FROM IMGUR API APP]
 If you want to easily get back the same watch data from part one, simply run:
 ```bash
 curl https://s3.us-east-2.amazonaws.com/wbobeirne-misc/ecommerce.dump -o "db.dump"
-psql -U postgres [POSTGRES_DB_NAME] < db.dump
-rm db.dump
+psql -U postgres [POSTGRES_DB_NAME] < db.dump; rm db.dump
 ```
 
 _Make sure you replace `[POSTGRES_DB_NAME]` with the name of your database_
