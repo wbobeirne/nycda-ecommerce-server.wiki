@@ -1,0 +1,49 @@
+There are a set of routes setup at `/admin` that are used for configuring your products. These pages are listed below.
+
+### Table of Contents
+
+* [Password Login](#password-login-admin-login)
+* [Product List](#product-list-admin)
+* [Add / Edit Product](#add-edit-product)
+* [JSON Import](#json-import)
+
+---
+
+# Password Login (`/admin/login`)
+
+Every page behind `/admin` is password protected. Trying to access a page without being authenticated will get you redirected here. This password is configured as your environment variable `ADMIN_PASSWORD`. Entering the password once will save access until the next time the server restarts.
+
+
+# Product List (`/admin`)
+
+The main page of the admin, lists all of your products and links to edit them, add a new one, and import a JSON blob.
+
+
+# Add / Edit Product (`/admin/add` and `/admin/edit/:productId`)
+
+The same template, but different routes, for adding a new product or editing an existing one. All fields are required except for rating and specs.
+
+
+# JSON Import
+
+The most complex admin page, used for bulk importing products. Expects an array of objects matching the following spec:
+
+```js
+{
+  "name": "Name of Product",
+  "price": "75.00", // No $ please!
+  "rating": 10, // Out of 10
+  "description": "A description as long as you'd like.",
+  "category": "category",
+  "specs": [{
+    "label": "Label",
+    "value": "Value"
+  }, /* ... */],
+  "originalImages": [
+    "http://domain.com/image.png",
+    /* ... */
+  ]
+},
+```
+
+Note that the upload limits may cause some images to not get thumbnails. Don't worry, simply visit them and re-save their forms to attempt an upload later.
