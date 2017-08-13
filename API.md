@@ -155,6 +155,7 @@ Create a new order given a set of products, and some information about who to sh
 | address  | string           | Shipping street address                 |
 | city     | string           | Shipping city                           |
 | state    | string           | State key, ala `"az"`, not `"Arizona"`  |
+| zipcode  | string           | 5 number zipcode only, no more, no less |
 | address2 | string           | OPTIONAL. Secondary address             |
 
 ### Response
@@ -188,9 +189,10 @@ Fetch a created order.
       products: [/* List of products, identical to GET `/products` */],
       name: "John Smith",
       address: "1122 Lane Ave",
-      address2: "Apt 209", // Empty string sometimes!
+      address2: "Apt 209", // Not always there
       city: "New York",
       state: "NY",
+      zipcode: "10001",
       createdAt: "2017-08-12 18:32:50.005",
     }
   }
