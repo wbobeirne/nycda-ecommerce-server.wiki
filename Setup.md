@@ -19,3 +19,10 @@ IMGUR_CLIENT_SECRET=[FROM IMGUR API APP]
 8. Update your `README.md` to reflect the new technology and setup steps (Your old one will probably not have information about postgres or `.env`)
 9. **Add an attribution to this project to your README.** You only need to mention how the server portion was provided by this repo, but obviously you take credit for the app! Failure to do so could be considered plagiarism.
 10. Create, or replace an existing repo with your new code!
+
+## Importing Watch Data
+
+If you want to easily get back the same watch data from part one, simply run:
+```bash
+curl https://s3.us-east-2.amazonaws.com/wbobeirne-misc/ecommerce.dump -o "db.dump" | psql -U postgres nycdadb < db.dump; rm db.dump;
+```
