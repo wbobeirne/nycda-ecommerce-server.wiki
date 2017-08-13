@@ -84,7 +84,7 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 
 | Name     | Type   | Description                                                                                                                                                                                |
 |----------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| sort     | string | OPTIONAL. How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default. |
+| sort     | string | OPTIONAL. How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default of last edited. |
 | search   | string | OPTIONAL. A keyword to search by. Searches names AND description.                                                                                                                          |
 | category | string | OPTIONAL. Only return products of a certain category.                                                                                                                                      |
 
