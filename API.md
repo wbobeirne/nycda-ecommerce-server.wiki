@@ -104,7 +104,9 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
+<br/>
 ---
+<br/>
 
 ## GET `/products/:productId`
 
@@ -136,7 +138,9 @@ Fetch a particular product. Comes with all of the products information.
 * `BAD_PARAM` (400) - If an invalid product ID is sent (like a product doesn't exist)
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
+<br/>
 ---
+<br/>
 
 ## POST `/orders`
 
@@ -168,7 +172,9 @@ Create a new order given a set of products, and some information about who to sh
 * `BAD_PARAM` (400) - If any invalid fields are sent, data will be an array of `{ field: "address", error: "Address is required" }` if you want to show detailed errors
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
+<br/>
 ---
+<br/>
 
 ## GET `/orders/:orderId`
 
