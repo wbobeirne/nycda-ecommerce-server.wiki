@@ -57,7 +57,7 @@ function mapStateToProps(state, props) {
 export default connect(Page, mapStateToProps);
 ```
 
-It takes in a component class, and some additional configuration, and returns a version of our component that's been _wrapped_ in another component that adds props functionality to it. This is what's known as a "Higher Order Component", or HOC
+It takes in a component class, and some additional configuration, and returns a version of our component that's been _wrapped_ in another component that adds props functionality to it. This is what's known as a ["Higher Order Component"](https://facebook.github.io/react/docs/higher-order-components.html), or HOC
 
 We can also map action creators to become prop functions on the component as well. This is especially handy since we don't have to dispatch, it will map dispatch to the action creator functions, so that you don't have to do `store.dispatch(actionCreator())`, just `this.props.actionCreator()`. We do so by _either_ passing it a function like `mapStateToProps` that gets the `dispatch` function, and returns an object of props, _or_ even shorter, we can just pass it an object of action creators and have it do that for us.
 
