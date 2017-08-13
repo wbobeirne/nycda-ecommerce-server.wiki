@@ -108,7 +108,8 @@ And now we can return thunks instead of objects! Let's try some out, shall we?
 ### Delayed Dispatch
 
 ```js
-export default function brewCoffee() {
+// actions/coffee.js
+export function brewCoffee() {
   return function(dispatch) {
     setTimeout(() => {
       dispatch({ type: "COFFEE_BREW_COMPLETE" });
@@ -122,7 +123,8 @@ Because we have access to the dispatch function, we can call it as soon or as la
 ### Multiple Dispatches
 
 ```js
-export default function showMessage(message, timeout = 3000) {
+// actions/messages.js
+export function showMessage(message, timeout = 3000) {
   return function(dispatch) {
     // Immediately dispatch the message
     dispatch({
@@ -134,6 +136,88 @@ export default function showMessage(message, timeout = 3000) {
     setTimeout(() => {
       dispatch({ type: "MESSAGE_HIDE" });
     }, timeout);
+  }
+}
+```
+
+Because we have access to the dispatch function, we can dispatch as many actions as we want!
+
+
+### API Call Dispatches
+
+```js
+// actions/user.js
+import API from "util/api";
+
+export function fetchUser(userid) {
+  return function(dispatch) {
+    dispatch({ type: "USER_FETCH" });
+
+    API.get(`/users/${userid}`).then((res) => {
+      if (res.data) {
+        dispatch({
+          type: "USER_FETCH_SUCCESS",
+          user: res.data.user
+        });
+      }
+      else {
+        dispatch({
+          type: "USER_FETCH_FAILURE",
+          error: res.error.message
+        });
+    }).catch((err) => {
+      dispatch({
+        type: "USER_FETCH_FAILURE",
+        error: "Encountered an error while fetching the user"
+      });
+    });
+  }
+}
+```
+
+Here we are dispatching actions based on an asynchronous AJAX call to the API. Immediately we fire an action so that the reducer might indicate that we're loading, so that components could display loaders. When it returns, if it comes back with data, we'll dispatch an action to indicate we've loaded the user, along with the user's data. If anything goes wrong (Logic error or network error) then we'll pass the error message along to the store for display.
+
+
+### Conditional Dispatches
+
+```js
+// actions/numbers.js
+export function addOdd(number) {
+  return function(dispatch) {
+    if (number % 2 === 1) {
+      dispatch({ type: "ADD_ODD", number });
+    }
+  }
+}
+```
+
+We aren't required to dispatch anything from a thunk action. If there's some reason you wouldn't want to, you can choose not to. The above example is kind of odd, but combined with `getState`, there are plenty of reasons why you might want to conditionally fire an action!
+
+```js
+// actions/bank.js
+export function withdraw(accountId, amount) {
+  return function(dispatch, getState) {
+    const state = getState();
+
+    // If their account exists...
+    if (state.bank.accounts[accountId]) {
+      // And they have enough money...
+      if (state.bank.accounts[accountId].balance > amount) {
+        dispatch({ type: "BANK_WITHDRAW", amount });
+      }
+      else {
+        dispatch({
+          type: "BANK_ERROR",
+          error: "Not enough funds for that withdrawal",
+        });
+      }
+    }
+    else {
+      dispatch({
+        type: "BANK_ERROR",
+        error: "Invalid account ID",
+      });
+    }
   }
 }
 ```
