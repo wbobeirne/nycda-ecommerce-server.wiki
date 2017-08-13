@@ -116,6 +116,7 @@ import API from "util/api";
 API.get("/products", {
 	args: {
 		search: "Gold",
+		category: "mens",
 	},
 }).then((res) => {
 	if (res.error) {
