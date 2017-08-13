@@ -1,4 +1,6 @@
-This is the backend for your eCommerce React Projects. You'll use this to handle the server communication for part 2 of your projects. The table of contents are as follows:
+This is the backend for your eCommerce React Projects. You'll use this to handle the server communication for part 2 of your projects.
+
+### Table of Contents
 
 * [Initial Setup](setup)
 * [API Overview](api)
