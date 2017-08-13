@@ -43,7 +43,6 @@ Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 
 ### Schema
 
-```
 | name           | type        | constraints                 | description                                                 |
 |----------------|-------------|-----------------------------|-------------------------------------------------------------|
 | id             | integer     | primary key, auto increment | Auto incrementing numeric unique ID                         |
@@ -55,7 +54,6 @@ Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 | description    | text        | N/A                         | Arbitrary length description of product                     |
 | category       | string(128) | N/A                         | Category to group product to                                |
 | specs          | json        | N/A                         | Array of { key, value } strings that describe product specs |
-```
 
 ### Associations
 
@@ -65,7 +63,6 @@ Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 
 ### Schema
 
-```
 | name     | type        | constraints                 | description                                                 |
 |----------|-------------|-----------------------------|-------------------------------------------------------------|
 | id       | integer     | primary key, auto increment | Auto incrementing numeric unique ID                         |
@@ -74,8 +71,8 @@ Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 | address2 | string(256) | N/A                         | Secondary address (apt number, etc.)                        |
 | city     | string(256) | not null                    | Shipping address city                                       |
 | state    | string(2)   | not null                    | State code (NY, not New York)                               |
-| zipcode  | string(5)   | not null                    | 5 number zipcode                                            |
-```
+| zipcode  | string(5)   | not null                    | 5 number zipcode                                         
+|
 
 ### Associations
 
