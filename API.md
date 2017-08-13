@@ -19,7 +19,7 @@ The API is available at `[domain]/api`, like `localhost:7000/api` or `http://mya
 
 
 
-# Response Types
+# Responses
 
 Responses from the API only come in two flavors, successful ones, and errorous ones. The response is always a JSON object that has the same shape, depending which of the two it is.
 
@@ -136,6 +136,6 @@ Fetch a particular product. Comes with all of the products information.
 
 ---
 
-## Order
+## Orders
 
 ---
