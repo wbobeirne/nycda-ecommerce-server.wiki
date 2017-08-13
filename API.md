@@ -78,9 +78,9 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 
 **Params**
 
-* `sort` (OPTIONAL) - How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default.
-* `search` (OPTIONAL) - A keyword to search by. Searches names AND description.
-* `category` (OPTIONAL) - Only return products of a certain category.
+* **`sort`** (OPTIONAL) - How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default.
+* **`search`** (OPTIONAL) - A keyword to search by. Searches names AND description.
+* **`category`** (OPTIONAL) - Only return products of a certain category.
 
 **Response**
 
