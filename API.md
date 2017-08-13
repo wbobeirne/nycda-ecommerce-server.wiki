@@ -74,12 +74,13 @@ Any of the images listed below have the following shape:
 
 #### GET `/products`
 
-Gets all products, with optional sort and
+Gets all products, with optional sort and search parameters. Only gets a subset of the product, so you'll need to [fetch the individual product](#get-products-productid) to display all of it.
 
 **Params**
 
 * `sort` (OPTIONAL) - How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default.
 * `search` (OPTIONAL) - A keyword to search by. Searches names AND description.
+* `category` (OPTIONAL) - Only return products of a certain category.
 
 **Response**
 
@@ -91,14 +92,48 @@ Gets all products, with optional sort and
       price: "$29.98", // Includes dollar sign!
       category: "category", // OPTIONAL
       rating: 9, // Out of 10
-      image: {
-        small: "http://...jpg",
-        small: "http://...jpg",
+      image: { /* Typical image... */ }
   }
 ```
+
+**Possible Errors**
+
+* `DB_ERROR` (500) - Only if something really bad happens to the DB
 
 ---
 
 #### GET `/products/:productId`
 
-**No Params**
+Fetch a particular product. Comes with all of the products information.
+
+**Response**
+
+```js
+{
+  data: {
+    product: {
+      name: "Name of Product",
+      price: "$29.98", // Includes dollar sign!
+      category: "category", // NOT ALWAYS HERE!
+      rating: 7, // Out of 10
+      description: "The full length description of the product",
+      images: [/* Array of image(s)... */],
+      specs: [{
+        label: "Label",
+        value: "Value"
+      }, /* ... */] // Guaranteed array, but might be empty!
+    }
+  }
+}
+```
+
+**Possible Errors**
+
+* `BAD_PARAM` (400) - If an invalid product ID is sent (like a product doesn't exist)
+* `DB_ERROR` (500) - Only if something really bad happens to the DB
+
+---
+
+### Order
+
+---
