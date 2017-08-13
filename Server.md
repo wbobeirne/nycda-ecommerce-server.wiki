@@ -8,9 +8,6 @@
   * [React](#react)
 * 
 
-<br/>
-<br/>
-
 ---
 
 ## Folder Layout
