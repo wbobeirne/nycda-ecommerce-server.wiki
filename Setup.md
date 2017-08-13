@@ -1,9 +1,9 @@
 1. Download (Not clone, not fork) this repository
 2. Replace the `src` directory with the one from your previous project
-  * You can delete the `src` directory in the folder you downloaded and replace it with yours, starting a new repository
-  * Or, you can delete everything in your repository EXCEPT `src`, and copy in everything from the downloaded folder EXCEPT `src`
+    * You can delete the `src` directory in the folder you downloaded and replace it with yours, starting a new repository
+    * Or, you can delete everything in your repository EXCEPT `src`, and copy in everything from the downloaded folder EXCEPT `src`
 3. Add back in any node modules you may have added, if any
-  * **DO NOT replace package.json with your old one**. The server requires many modules your old package.json didn't have, and will fail to start if you do this!
+    * **DO NOT replace package.json with your old one**. The server requires many modules your old package.json didn't have, and will fail to start if you do this!
 4. Run `npm install` to install the packages.
 5. While that's running, sign up an imgur.com api app [here](https://api.imgur.com/oauth2/addclient).
 6. When you've done that, creat your .env file with the following information:
