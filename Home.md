@@ -3,4 +3,5 @@ This is the backend for your eCommerce React Projects. You'll use this to handle
 * [Initial Setup](setup)
 * [API Overview](api)
   * [Fetch Client](fetch-client)
+  * [Redux Integration](redux-integration)
 * [Server Overview](server) (Optional)
