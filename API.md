@@ -6,12 +6,10 @@
   * [Error Responses](#error-responses)
   * [Images](#images)
 * [Endpoints](#endpoints)
-  * [Products](#products)
-    * [GET `/products`](#get-products)
-    * [GET `/products/:productId`](#get-products-productid)
-  * [Orders](#orders)
-    * [POST `/orders`](#post-orders)
-    * [GET `/orders/:orderId`](#get-orders-orderid)
+  * [GET `/products`](#get-products)
+  * [GET `/products/:productId`](#get-products-productid)
+  * [POST `/orders`](#post-orders)
+  * [GET `/orders/:orderId`](#get-orders-orderid)
 
 # Accessing the API
 
@@ -72,13 +70,11 @@ Any of the images listed below have the following shape:
 
 # Endpoints
 
-## Products
-
-### GET `/products`
+## GET `/products`
 
 Gets all products, with optional sort and search parameters. Only gets a subset of the product, so you'll need to [fetch the individual product](#get-products-productid) to display all of it.
 
-#### Params
+### Params
 
 | Name     | Type   | Description                                                                                                                                                                                |
 |----------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -86,7 +82,7 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 | search   | string | OPTIONAL. A keyword to search by. Searches names AND description.                                                                                                                          |
 | category | string | OPTIONAL. Only return products of a certain category.                                                                                                                                      |
 
-#### Response
+### Response
 
 ```js
 {
@@ -100,17 +96,17 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
   }
 ```
 
-#### Possible Errors
+### Possible Errors
 
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
 ---
 
-### GET `/products/:productId`
+## GET `/products/:productId`
 
 Fetch a particular product. Comes with all of the products information.
 
-#### Response
+### Response
 
 ```js
 {
@@ -131,20 +127,18 @@ Fetch a particular product. Comes with all of the products information.
 }
 ```
 
-#### Possible Errors
+### Possible Errors
 
 * `BAD_PARAM` (400) - If an invalid product ID is sent (like a product doesn't exist)
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
 ---
 
-## Orders
-
-### POST `/orders`
+## POST `/orders`
 
 Create a new order given a set of products, and some information about who to ship it to. Creates a new order and returns just the ID to you. You can [later fetch the whole order](#get-orders-orderid)
 
-#### Params
+### Params
 
 | Name     | Type             | Description                             |
 |----------|------------------|-----------------------------------------|
@@ -155,7 +149,7 @@ Create a new order given a set of products, and some information about who to sh
 | state    | string           | State key, ala `"az"`, not `"Arizona"`  |
 | address2 | string           | OPTIONAL. Secondary address             |
 
-#### Response
+### Response
 
 ```js
 {
@@ -165,18 +159,18 @@ Create a new order given a set of products, and some information about who to sh
 }
 ```
 
-#### Possible Errors
+### Possible Errors
 
 * `BAD_PARAM` (400) - If any invalid fields are sent, data will be an array of `{ field: "address", error: "Address is required" }` if you want to show detailed errors
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
 ---
 
-### GET `/orders/:orderId`
+## GET `/orders/:orderId`
 
 Fetch a created order.
 
-#### Response
+### Response
 
 ```js
 {
@@ -194,7 +188,7 @@ Fetch a created order.
 }
 ```
 
-#### Possible Errors
+### Possible Errors
 
 * `BAD_PARAM` (400) - If an invalid order ID is sent (like an order doesn't exist)
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
