@@ -6,12 +6,12 @@
   * [Admin](#admin)
   * [API](#api)
   * [React](#react)
-* 
+* [Imgur](#imgur)
 
 <br/>
 <br/>
 
-## Folder Layout
+# Folder Layout
 
 ```bash
 .server/
@@ -36,13 +36,13 @@
 <br/>
 <br/>
 
-## Models
+# Models
 
 Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 
-### Product
+## Product
 
-#### Schema
+### Schema
 
 ```
 | name           | type        | constraints                 | description                                                 |
@@ -58,16 +58,16 @@ Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 | specs          | json        | N/A                         | Array of { key, value } strings that describe product specs |
 ```
 
-#### Associations
+### Associations
 
 * Many to Many with Order through `order_products`
 
 <br/>
 <br/>
 
-### Order
+## Order
 
-#### Schema
+### Schema
 
 ```
 | name     | type        | constraints                 | description                                                 |
@@ -81,6 +81,34 @@ Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 | zipcode  | string(5)   | not null                    | 5 number zipcode                                            |
 ```
 
-#### Associations
+### Associations
 
 * Many to Many with Products through `order_products`
+
+<br/>
+<br/>
+
+# Routes
+
+## Admin
+
+A typical Express Router, all routes are under `/admin`. Most pages just do simple DB operations, and render a template from `views/pages/*.ejs` into `views/template.ejs`. Some less than great styling and structure going on here, to avoid having to muddle `src` with admin code.
+
+## API
+
+A typical Express Router, all routes are under `/api`. All routes accept query params (GET, DELETE) or JSON post bodies (POST, PUT) and return JSON. More details are available over at the [API docs](api).
+
+## React
+
+The odd one out, exports a function that takes in `app` as it has to do some application-level configuration. Handles replacing `webpack-dev-server` in dev mode, and the production express server that just serves up webpack-built files and the admin / api routes.
+
+<br/>
+<br/>
+
+# Imgur
+
+In order to avoid having everyone setup S3, I'm running all image hosting through Imgur's api. This comes with some caveats:
+
+* Their thumbnails don't do transparency, and add black backgrounds. Therefore, we are manually thumbnailing and uploading each one.
+* They have a rate limit of ~50 uploads per hour, per IP. This makes bulk importing of products or heavy admin tasks a pain in the butt.
+* This code is pretty raunchy, since I was in a pinch.
