@@ -97,6 +97,8 @@ Gets all products, with optional sort and
   }
 ```
 
+---
+
 #### GET `/products/:productId`
 
 **No Params**
