@@ -61,9 +61,6 @@ Models are made using the [Sequelize ORM](http://docs.sequelizejs.com/).
 
 * Many to Many with Order through `order_products`
 
-<br/>
-<br/>
-
 ## Order
 
 ### Schema
