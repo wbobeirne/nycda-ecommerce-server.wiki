@@ -2,11 +2,11 @@ There are a set of routes setup at `/admin` that are used for configuring your p
 
 ### Table of Contents
 
-* [Password Login](#password-login-adminlogin)
-* [Product List](#product-list-admin)
-* [Add Product](#add-product-adminadd)
-* [Edit product](#edit-product-admineditproductid)
-* [JSON Import](#json-import-adminimport)
+* [Password Login](#password-login---adminlogin)
+* [Product List](#product-list---admin)
+* [Add Product](#add-product---adminadd)
+* [Edit product](#edit-product---admineditproductid)
+* [JSON Import](#json-import---adminimport)
 
 ---
 
