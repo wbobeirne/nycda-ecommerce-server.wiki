@@ -17,7 +17,7 @@
 
 If you want to import the watch data from part one, simply run:
 ```
-heroku pg:backups:restore 'https://s3.us-east-2.amazonaws.com/wbobeirne-misc/ecommerce.dump' DATABASE_URL
+heroku pg:backups:restore 'https://s3.us-east-2.amazonaws.com/wbobeirne-misc/ecommerce-heroku.dump' DATABASE_URL
 ```
 
 ### Restart Server
