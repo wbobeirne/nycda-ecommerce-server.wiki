@@ -13,15 +13,17 @@
     * [POST `/order`](#post-order)
     * [GET `/order/:orderId`](#get-order-orderid)
 
-## Accessing the API
+# Accessing the API
 
 The API is available at `[domain]/api`, like `localhost:7000/api` or `http://myapp.heroku.com/api`. You should [create an API client](api_fetch_api) for accessing the API. The API only accepts JSON bodies for POSTing, so don't try to send form data to it. Likewise, GET requests only accept query parameters.
 
-## Response Types
+
+
+# Response Types
 
 Responses from the API only come in two flavors, successful ones, and errorous ones. The response is always a JSON object that has the same shape, depending which of the two it is.
 
-### Success Responses
+## Success Responses
 
 Any 2XX response means everything went OK. It'll always have this shape, a lone `data` key:
 
@@ -35,7 +37,7 @@ Any 2XX response means everything went OK. It'll always have this shape, a lone 
 
 Data could have any number of keys in it, but it'll always be an object.
 
-### Error Responses
+## Error Responses
 
 Any 4XX or 5XX response means something went wrong. It'll always have this shape, a lone `error` key:
 
@@ -50,7 +52,7 @@ Any 4XX or 5XX response means something went wrong. It'll always have this shape
 }
 ```
 
-### Images
+## Images
 
 Any of the images listed below have the following shape:
 
@@ -68,11 +70,11 @@ Any of the images listed below have the following shape:
 * `large` - Max dimension of 800px
 * `original` - URL to the original source image, avoid using if possible
 
-## Endpoints
+# Endpoints
 
-### Products
+## Products
 
-#### GET `/products`
+### GET `/products`
 
 Gets all products, with optional sort and search parameters. Only gets a subset of the product, so you'll need to [fetch the individual product](#get-products-productid) to display all of it.
 
@@ -102,7 +104,7 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 
 ---
 
-#### GET `/products/:productId`
+### GET `/products/:productId`
 
 Fetch a particular product. Comes with all of the products information.
 
@@ -134,6 +136,6 @@ Fetch a particular product. Comes with all of the products information.
 
 ---
 
-### Order
+## Order
 
 ---
