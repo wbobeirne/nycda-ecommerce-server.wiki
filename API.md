@@ -95,10 +95,10 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
   data: {
     products: [{
       name: "Name of Product",
-      price: "$29.98", // Includes dollar sign!
-      category: "category", // OPTIONAL
-      rating: 9, // Out of 10
-      image: { /* Typical image... */ }
+      price: "29.98",
+      category: "category", // Not always here!
+      rating: 9, // Out of 10, not always here!
+      image: { /* Typical image... */ } // Guaranteed to be here
   }
 ```
 
@@ -120,10 +120,10 @@ Fetch a particular product. Comes with all of the products information.
   data: {
     product: {
       name: "Name of Product",
-      price: "$29.98", // Includes dollar sign!
-      category: "category", // NOT ALWAYS HERE!
-      rating: 7, // Out of 10
-      description: "The full length description of the product",
+      price: "29.98",
+      category: "category", // Not always here!
+      rating: 7, // Out of 10, not always here!
+      description: "The full length description of the product", // Not always here!
       images: [/* Array of image(s)... */],
       specs: [{
         label: "Label",
