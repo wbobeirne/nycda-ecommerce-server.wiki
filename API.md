@@ -105,9 +105,6 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
 <br/>
-
----
-
 <br/>
 
 ## GET `/products/:productId`
@@ -141,9 +138,6 @@ Fetch a particular product. Comes with all of the products information.
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
 <br/>
-
----
-
 <br/>
 
 ## POST `/orders`
@@ -177,9 +171,6 @@ Create a new order given a set of products, and some information about who to sh
 * `DB_ERROR` (500) - Only if something really bad happens to the DB
 
 <br/>
-
----
-
 <br/>
 
 ## GET `/orders/:orderId`
