@@ -80,7 +80,7 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
 
 #### Params
 
-| param    | type   | description                                                                                                                                                                                |
+| Name     | Type   | Description                                                                                                                                                                                |
 |----------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | sort     | string | OPTIONAL. How to sort the products, acceptable inputs are `priceHigh`, `priceLow`, `AtoZ`, `ZtoA`, `ratingHigh`, and `ratingLow`. If an invalid sort is sent, it'll resort to the default. |
 | search   | string | OPTIONAL. A keyword to search by. Searches names AND description.                                                                                                                          |
@@ -142,6 +142,59 @@ Fetch a particular product. Comes with all of the products information.
 
 ### POST `/orders`
 
+Create a new order given a set of products, and some information about who to ship it to. Creates a new order and returns just the ID to you. You can [later fetch the whole order](#get-orders-orderid)
+
 #### Params
 
+| Name     | Type             | Description                             |
+|----------|------------------|-----------------------------------------|
+| products | array[productId] | Array of product IDs that you're buying |
+| name     | string           | Shipping name                           |
+| address  | string           | Shipping street address                 |
+| city     | string           | Shipping city                           |
+| state    | string           | State key, ala `"az"`, not `"Arizona"`  |
+| address2 | string           | OPTIONAL. Secondary address             |
+
+#### Response
+
+```js
+{
+  data: {
+    orderId: "835137951"
+  }
+}
+```
+
+#### Possible Errors
+
+* `BAD_PARAM` (400) - If any invalid fields are sent, data will be an array of `{ field: "address", error: "Address is required" }` if you want to show detailed errors
+* `DB_ERROR` (500) - Only if something really bad happens to the DB
+
 ---
+
+### GET `/orders/:orderId`
+
+Fetch a created order.
+
+#### Response
+
+```js
+{
+  data: {
+    order: {
+      products: [/* List of products, identical to GET `/products` */],
+      name: "John Smith",
+      address: "1122 Lane Ave",
+      address2: "Apt 209", // Empty string sometimes!
+      city: "New York",
+      state: "NY",
+      createdAt: "2017-08-12 18:32:50.005",
+    }
+  }
+}
+```
+
+#### Possible Errors
+
+* `BAD_PARAM` (400) - If an invalid order ID is sent (like an order doesn't exist)
+* `DB_ERROR` (500) - Only if something really bad happens to the DB
