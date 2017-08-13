@@ -57,6 +57,8 @@ function mapStateToProps(state, props) {
 export default connect(Page, mapStateToProps);
 ```
 
+It takes in a component class, and some additional configuration, and returns a version of our component that's been _wrapped_ in another component that adds props functionality to it. This is what's known as a "Higher Order Component", or HOC
+
 We can also map action creators to become prop functions on the component as well. This is especially handy since we don't have to dispatch, it will map dispatch to the action creator functions, so that you don't have to do `store.dispatch(actionCreator())`, just `this.props.actionCreator()`. We do so by _either_ passing it a function like `mapStateToProps` that gets the `dispatch` function, and returns an object of props, _or_ even shorter, we can just pass it an object of action creators and have it do that for us.
 
 ```js
@@ -82,8 +84,56 @@ export default connect(Page, mapStateToProps, {
 
 Now this component can call `this.props.sendMessage("Message", this.props.user)` and be updated as soon as the message send action is finished running.
 
+There are more configurations for `connect()`, but these are the only two you'll really need.
+
 
 
 ## Async Actions (API Calls)
 
-We've talked about using Redux action creators for doing things like sending messages, logging users in, fetching data etc. but there's a big problem: Action creators need to by synchronous by default. You call it, it returns an action object, that's it.
+We've talked about using Redux action creators for doing things like sending messages, logging users in, fetching data etc. but there's a big problem: Action creators need to by synchronous by default. You call it, it returns an action object, that's it. Fortunately, Redux is aware of this shortcoming, and provides the ability to add "middleware" to make smarter action creators. It will enhance what we're allowed to return from action creators so that we're not just limited to objects.
+
+We'll be using [`redux-thunk`](https://github.com/gaearon/redux-thunk), this middleware allows us to return a function from our action creator, instead of just an object. This function gets two arguments, `dispatch` and `getState`. In order to do that, we'll have to add the middleware when we create the store:
+
+```js
+// App.jsx
+import { createStore, applyMiddleware } from "redux";
+import thunk from "redux-thunk";
+import reducers from "./reducers";
+
+const store = createStore(reducers, applyMiddleware(thunk));
+```
+
+And now we can return thunks instead of objects! Let's try some out, shall we?
+
+### Delayed Dispatch
+
+```js
+export default function brewCoffee() {
+  return function(dispatch) {
+    setTimeout(() => {
+      dispatch({ type: "COFFEE_BREW_COMPLETE" });
+    }, 5000);
+  }
+}
+```
+
+Because we have access to the dispatch function, we can call it as soon or as late as we want.
+
+### Multiple Dispatches
+
+```js
+export default function showMessage(message, timeout = 3000) {
+  return function(dispatch) {
+    // Immediately dispatch the message
+    dispatch({
+      type: "MESSAGE_SHOW",
+      message,
+    });
+
+    // After some time, hide it again
+    setTimeout(() => {
+      dispatch({ type: "MESSAGE_HIDE" });
+    }, timeout);
+  }
+}
+```
