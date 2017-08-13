@@ -8,8 +8,7 @@
   * [React](#react)
 * [Imgur](#imgur)
 
-<br/>
-<br/>
+---
 
 # Folder Layout
 
