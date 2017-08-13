@@ -46,7 +46,7 @@ The same template, but different routes, for editing an existing product.
 The most complex admin page, used for bulk importing products. Expects an array of objects matching the following spec:
 
 ```js
-{
+[{
   "name": "Name of Product",
   "price": "75.00", // No $ please!
   "rating": 10, // Out of 10
@@ -60,7 +60,7 @@ The most complex admin page, used for bulk importing products. Expects an array 
     "http://domain.com/image.png",
     /* ... */
   ]
-},
+}, /* ... */]
 ```
 
 Note that the upload limits may cause some images to not get thumbnails. Don't worry, simply visit them and re-save their forms to attempt an upload later.
