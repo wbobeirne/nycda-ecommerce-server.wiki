@@ -17,6 +17,8 @@
 
 The API is available at `[domain]/api`, like `localhost:7000/api` or `http://myapp.heroku.com/api`. You should [create an API client](api_fetch_client) for accessing the API. The API only accepts JSON bodies for POSTing, so don't try to send form data to it. Likewise, GET requests only accept query parameters.
 
+All of the endpoints below should be prefixed with the URL. So `/products` would be accessed at `localhost:7000/api/products` or `http://myapp.heroku.com/api/products`.
+
 <br/>
 
 # Responses
