@@ -16,5 +16,6 @@ IMGUR_CLIENT_ID=[FROM IMGUR API APP]
 IMGUR_CLIENT_SECRET=[FROM IMGUR API APP]
 ```
 7. Run `npm start`, and hopefully everything should work _exactly_ as it did before
-8. **Add an attribution to this project to your README.** You only need to mention how the server portion was provided by this repo, but obviously you take credit for the app! Failure to do so could be considered plagiarism.
-9. Create, or replace an existing repo with your new code!
+8. Update your `README.md` to reflect the new technology and setup steps (Your old one will probably not have information about postgres or `.env`)
+9. **Add an attribution to this project to your README.** You only need to mention how the server portion was provided by this repo, but obviously you take credit for the app! Failure to do so could be considered plagiarism.
+10. Create, or replace an existing repo with your new code!
