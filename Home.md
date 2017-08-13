@@ -2,5 +2,5 @@ This is the backend for your eCommerce React Projects. You'll use this to handle
 
 * [Initial Setup](setup)
 * [API Overview](api)
-  * [Fetch Client](api---fetch-client)
+  * [Fetch Client](fetch-client)
 * [Server Overview](server) (Optional)
