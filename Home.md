@@ -4,6 +4,7 @@ This is the backend for your eCommerce React Projects. You'll use this to handle
 
 * [Initial Setup](setup)
 * [Deploy to Heroku](deploy-to-heroku)
+* [Admin Overview](admin-overview)
 * [API Overview](api)
   * [Fetch Client](fetch-client)
   * [Redux Integration](redux-integration)
