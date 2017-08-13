@@ -8,7 +8,8 @@
   * [React](#react)
 * 
 
----
+<br/>
+<br/>
 
 ## Folder Layout
 
@@ -32,7 +33,8 @@
     └── template.ejs ### Shared template for admin pages
 ```
 
----
+<br/>
+<br/>
 
 ## Models
 
