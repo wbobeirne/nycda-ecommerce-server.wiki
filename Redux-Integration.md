@@ -27,7 +27,7 @@ class App extends React.Component {
 }
 ```
 
-### The `connect()` function
+### The `connect()` Function
 
 This wrapper component causes our component tree to re-render when the store changes. It also allows us to use the second and last piece of functionality `react-redux` provides, the [`connect(mapStateToProps, [mapDispatchToProps])`](https://github.com/reactjs/react-redux/blob/master/docs/api.md#connectmapstatetoprops-mapdispatchtoprops-mergeprops-options) function, which generates a wrapper function for our component:
 
@@ -86,7 +86,11 @@ Now this component can call `this.props.sendMessage("Message", this.props.user)`
 
 There are more configurations for `connect()`, but these are the only two you'll really need.
 
+### Example
 
+You can find examples of these hookups in the [example project](https://github.com/wbobeirne/nycda-react-redux-example).
+* [Provider component in App.jsx](https://github.com/wbobeirne/nycda-react-redux-example/blob/master/src/App.jsx?ts=2#L16)
+* Connect in [`pages/Search.jsx`](https://github.com/wbobeirne/nycda-react-redux-example/blob/master/src/pages/Search.jsx) and [`pages/Gif.jsx`](https://github.com/wbobeirne/nycda-react-redux-example/blob/master/src/pages/Gif.jsx)
 
 ## Async Actions (API Calls)
 
@@ -181,6 +185,7 @@ export function fetchUser(userid) {
 }
 ```
 
+You can also find examples in the example project's [`searchGifs` action](https://github.com/wbobeirne/nycda-react-redux-example/blob/master/src/actions/gifs.js#L3) and the [`loadGif` action](https://github.com/wbobeirne/nycda-react-redux-example/blob/master/src/actions/gifs.js#L44)
 
 ### Conditional Dispatches
 
@@ -270,6 +275,8 @@ export function getArticle(articleId) {
   }
 }
 ```
+
+An example of this can also be found in the example project's [`loadGif` action](https://github.com/wbobeirne/nycda-react-redux-example/blob/master/src/actions/gifs.js#L35).
 
 ### Indefinite Dispatches
 
