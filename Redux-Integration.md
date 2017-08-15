@@ -29,7 +29,7 @@ class App extends React.Component {
 
 ### The `connect()` function
 
-This outer component causes our component tree to re-render when the store changes. It also allows us to use the second and last piece of functionality `react-redux` provides, the [`connect(Component, mapStateToProps, [mapDispatchToProps])`](https://github.com/reactjs/react-redux/blob/master/docs/api.md#connectmapstatetoprops-mapdispatchtoprops-mergeprops-options) function:
+This wrapper component causes our component tree to re-render when the store changes. It also allows us to use the second and last piece of functionality `react-redux` provides, the [`connect(mapStateToProps, [mapDispatchToProps])`](https://github.com/reactjs/react-redux/blob/master/docs/api.md#connectmapstatetoprops-mapdispatchtoprops-mergeprops-options) function, which generates a wrapper function for our component:
 
 ```js
 // src/pages/Page.jsx
@@ -54,10 +54,10 @@ function mapStateToProps(state, props) {
   };
 }
 
-export default connect(Page, mapStateToProps);
+export default connect(mapStateToProps)(Page);
 ```
 
-It takes in a component class, and some additional configuration, and returns a version of our component that's been _wrapped_ in another component that adds props functionality to it. This is what's known as a ["Higher Order Component"](https://facebook.github.io/react/docs/higher-order-components.html), or HOC.
+It takes in some configurations, and returns a function that we wrap our component in that adds props functionality to it. This is what's known as a ["Higher Order Component"](https://facebook.github.io/react/docs/higher-order-components.html), or HOC. React router does the same thing using the `<Route>` component, this is just a different syntax for the same concept.
 
 We can also map action creators to become prop functions on the component as well. This is especially handy since we don't have to dispatch, it will map dispatch to the action creator functions, so that you don't have to do `store.dispatch(actionCreator())`, just `this.props.actionCreator()`. We do so by _either_ passing it a function like `mapStateToProps` that gets the `dispatch` function, and returns an object of props, _or_ even shorter, we can just pass it an object of action creators and have it do that for us.
 
@@ -76,10 +76,10 @@ Page.propTypes = {
   logout: PropTypes.func.isRequired,
 };
 
-export default connect(Page, mapStateToProps, {
+export default connect(mapStateToProps, {
   sendMessage,
   logout,
-});
+})(Page);
 ```
 
 Now this component can call `this.props.sendMessage("Message", this.props.user)` and be updated as soon as the message send action is finished running.
