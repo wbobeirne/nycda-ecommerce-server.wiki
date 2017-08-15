@@ -99,7 +99,9 @@ Gets all products, with optional sort and search parameters. Only gets a subset 
       category: "category", // Not always here!
       rating: 9, // Out of 10, not always here!
       image: { /* Typical image... */ } // Guaranteed to be here
+    }, /* ... */],
   }
+}
 ```
 
 ### Possible Errors
